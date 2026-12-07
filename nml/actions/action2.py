@@ -98,6 +98,8 @@ class Action2(base_action.BaseAction):
         self.copy_id_from = None
 
     def prepare_output(self, sprite_num):
+        if self.copy_id_from is None:
+            assert self.num_refs != 0, "Action 2 is not referenced"
         free_references(self)
 
         global spritegroup_stats
@@ -105,8 +107,6 @@ class Action2(base_action.BaseAction):
         try:
             if self.copy_id_from is not None:
                 self.id = self.copy_id_from.id
-            elif self.num_refs == 0:
-                self.id = free_action2_ids[0]
             else:
                 self.id = free_action2_ids.pop()
                 num_used = total_action2_ids - len(free_action2_ids)
